@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import ProductListPage from './pages/ProductListPage';
+import ProductDetailPage from './pages/ProductDetailPage';
 
 // Create a client
 const queryClient = new QueryClient();
@@ -38,6 +39,8 @@ function App() {
 
             {/* Public route */}
             <Route path="/products" element={<ProductListPage />} />
+            <Route path="/products/:id" element={<ProductDetailPage />} />
+
 
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
