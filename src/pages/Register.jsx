@@ -1,8 +1,4 @@
 import { useState } from 'react';
-
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate, Link } from 'react-router-dom';
 
 import Header from '../components/Header/Header';
@@ -11,48 +7,88 @@ import Button from '../components/Button/Button';
 import Checkbox from '../components/Checkbox/Checkbox';
 import '../styles/components.css';
 
-const registerSchema = z
-  .object({
-    email: z.string().email('Please enter a valid email address'),
-    password: z
-      .string()
-      .min(6, 'Password must be at least 6 characters')
-      .regex(
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).*$/,
-        'Password must contain at least one uppercase letter, one lowercase letter, and one number'
-      ),
-    confirmPassword: z.string(),
-    acceptTerms: z.boolean().refine((val) => val === true, {
-      message: 'You must accept the terms and conditions',
-    }),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords don't match",
-    path: ['confirmPassword'],
-  });
-
 const Register = () => {
   const navigate = useNavigate();
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm({
-    resolver: zodResolver(registerSchema),
-    defaultValues: {
-      acceptTerms: false,
-    },
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
+    confirmPassword: '',
+    acceptTerms: false,
   });
 
-  const onSubmit = async (data) => {
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    let newErrors = {};
+
+    if (!formData.email) {
+      newErrors.email = 'Please enter a valid email address';
+    }
+
+    if (formData.password.length < 6) {
+      newErrors.password = 'Password must be at least 6 characters';
+    }
+
+    if (formData.password !== formData.confirmPassword) {
+      newErrors.confirmPassword = "Passwords don't match";
+    }
+
+    if (!formData.acceptTerms) {
+      newErrors.acceptTerms = 'You must accept the terms and conditions';
+    }
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
     try {
-      console.log('Registration data:', data);
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      navigate('/login');
+      setIsSubmitting(true);
+
+
+      try {
+        const options = {
+          body: JSON.stringify({
+            email: formData.email,
+            password: formData.password,
+          }),
+          method: "POST",
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+        let response = await fetch('http://localhost:3000/api/auth/register', options);
+        const data = await response.json()
+        if (data.message ==="User registered successfully") {
+          console.log('Registration data:', formData);
+          navigate('/login');
+        }
+        else if(data.message === "User already exists Do Login In") setErrors((pre) => ({...pre, exist: data.message}))
+
+      } catch (error) {
+        setErrors({
+          api: error.response?.data?.message || 'Registration failed',
+        });
+      }
+
     } catch (error) {
       console.error('Registration failed:', error);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -72,7 +108,7 @@ const Register = () => {
         <div className="login-panel">
           <h1 className="login-title">Register Account Here</h1>
 
-          <form onSubmit={handleSubmit(onSubmit)}>
+          <form onSubmit={handleSubmit}>
             <Input
               label={
                 <span>
@@ -80,9 +116,11 @@ const Register = () => {
                 </span>
               }
               type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
               placeholder="Create Your Email - ID"
-              error={errors.email?.message}
-              {...register('email')}
+              error={errors.email}
             />
 
             <Input
@@ -92,9 +130,11 @@ const Register = () => {
                 </span>
               }
               type={showConfirmPassword ? 'text' : 'password'}
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
               placeholder="Enter Your Password"
-              error={errors.password?.message}
-              {...register('password')}
+              error={errors.password}
               rightElement={
                 <button
                   type="button"
@@ -112,14 +152,20 @@ const Register = () => {
                   Confirm Password<span className="required-asterisk">*</span>
                 </span>
               }
-              type={showConfirmPassword ? 'text' : 'password'}
+              type="password"
+              name="confirmPassword"
+              value={formData.confirmPassword}
+              onChange={handleChange}
               placeholder="Confirm Your Password"
-              error={errors.confirmPassword?.message}
-              {...register('confirmPassword')}
+              error={errors.confirmPassword}
             />
 
             <div className="login-options">
               <Checkbox
+                name="acceptTerms"
+                checked={formData.acceptTerms}
+                onChange={handleChange}
+                error={errors.acceptTerms}
                 label={
                   <span>
                     By continuing, I agree to FITZDO's{' '}
@@ -128,8 +174,6 @@ const Register = () => {
                     <a href="#" className="login-link">Terms of Use</a>
                   </span>
                 }
-                error={errors.acceptTerms?.message}
-                {...register('acceptTerms')}
               />
             </div>
 
@@ -141,7 +185,7 @@ const Register = () => {
               {isSubmitting ? 'Registering...' : 'Register'}
             </Button>
           </form>
-
+            {errors?.exist && <p className="input-error">{errors?.exist}</p>}
           <div className="form-footer">
             <span>Already have an account?</span>
             <Link to="/login" className="form-link">Login</Link>

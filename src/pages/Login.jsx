@@ -1,6 +1,3 @@
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -9,35 +6,71 @@ import Input from '../components/Input/Input';
 import Button from '../components/Button/Button';
 import '../styles/components.css';
 
-const loginSchema = z.object({
-  email: z.string().email('Please enter a valid email address'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
-});
-
 const Login = () => {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm({
-    resolver: zodResolver(loginSchema),
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
   });
 
-  const onSubmit = async (data) => {
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    let newErrors = {};
+
+    if (!formData.email || !formData.email.includes('@')) {
+      newErrors.email = 'Please enter a valid email address';
+    }
+
+    if (formData.password.length < 6) {
+      newErrors.password = 'Password must be at least 6 characters';
+    }
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
     try {
-      console.log('Login data:', data);
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      setIsSubmitting(true);
 
-      // Store token
-      localStorage.setItem('token', 'dummy-jwt-token');
+      console.log('Login data:', formData);
+      const options = {
+          body: JSON.stringify({
+            email: formData.email,
+            password: formData.password,
+          }),
+          method: "POST",
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+        let response = await fetch('http://localhost:3000/api/auth/login', options);
+        const data = await response.json()
+        if (data.token) {
+          localStorage.setItem('token', data.token);
+          navigate('/products');
+        }
 
-      // Redirect
-      navigate('/');
     } catch (error) {
       console.error('Login failed:', error);
+      setErrors({ api: 'Invalid email or password' });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -57,7 +90,7 @@ const Login = () => {
         <div className="login-panel">
           <h1 className="login-title">Login to your Account</h1>
 
-          <form onSubmit={handleSubmit(onSubmit)}>
+          <form onSubmit={handleSubmit}>
             <Input
               label={
                 <span>
@@ -65,9 +98,11 @@ const Login = () => {
                 </span>
               }
               type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
               placeholder="Enter Your Email - ID"
-              error={errors.email?.message}
-              {...register('email')}
+              error={errors.email}
             />
 
             <Input
@@ -77,18 +112,24 @@ const Login = () => {
                 </span>
               }
               type={showPassword ? 'text' : 'password'}
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
               placeholder="Enter Your Password"
-              error={errors.password?.message}
-              {...register('password')}
+              error={errors.password}
             />
+
+            {errors.api && (
+              <p className="input-error">{errors.api}</p>
+            )}
 
             <Button
               type="submit"
               variant="primary"
               className="btn-login"
-              isLoading={isSubmitting}
+              disabled={isSubmitting}
             >
-              Login
+              {isSubmitting ? 'Logging in...' : 'Login'}
             </Button>
           </form>
         </div>
