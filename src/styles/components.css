@@ -1,0 +1,612 @@
+/* Header Component */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+.header {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+
+.header-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #4f46e5;
+}
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.language-option {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.security-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.security-text {
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.fitzdo-header {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.fitzdo-header__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.fitzdo-header__inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fitzdo-header__logo {
+  text-align: left;
+  line-height: 1;
+}
+
+.fitzdo-header__logoTop {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #111827;
+}
+
+.fitzdo-header__logoBottom {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #374151;
+}
+
+.fitzdo-header__right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #111827;
+}
+
+.fitzdo-header__control {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.fitzdo-header__flag {
+  width: 18px;
+  height: 12px;
+  border: 1px solid rgba(17, 24, 39, 0.18);
+}
+
+.fitzdo-header__control:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 3px;
+}
+
+.fitzdo-header__controlIcon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.fitzdo-header__icon {
+  width: 16px;
+  height: 16px;
+}
+
+.fitzdo-header__sep {
+  width: 1px;
+  height: 16px;
+  background: #d1d5db;
+}
+
+.fitzdo-header__secure {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #111827;
+  margin-left: 8px;
+}
+
+@media (min-width: 640px) {
+  .fitzdo-header__container {
+    padding: 0 24px;
+  }
+  .fitzdo-header__secure {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fitzdo-header__container {
+    padding: 0 32px;
+  }
+}
+
+/* Form Components */
+.form-container {
+  max-width: 448px;
+  margin: 0 auto;
+  padding: 0 16px;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+}
+
+.form-container--login {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: calc(100vh - 65px);
+}
+
+.form-card {
+  width: 100%;
+  background: #ffffff;
+  padding: 48px 32px;
+  border-radius: 12px;
+  max-width: 400px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.form-title {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  color: #111827;
+  margin: 0 0 32px;
+  letter-spacing: 0.5px;
+}
+
+.form-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.login-options {
+  margin: 20px 0;
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.login-link {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 2px;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}
+
+.login-submitButton {
+  width: 100%;
+  padding: 12px;
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.login-submitButton:hover {
+  background-color: #4338ca;
+}
+
+.login-submitButton:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.form-link {
+  margin-left: 4px;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.form-link:hover {
+  color: #1d4ed8;
+}
+
+/* Input Component */
+.input-container {
+  margin-bottom: 24px;
+}
+
+.input-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 8px;
+  letter-spacing: 0.2px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  outline: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-right {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+}
+
+.input-field--with-right {
+  padding-right: 44px;
+}
+
+.input-rightButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #111827;
+}
+
+.input-rightButton:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 2px;
+}
+
+.input-rightIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.input-field:focus {
+  border-color: #111827;
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.12);
+}
+
+/* Login password field specific styles */
+.form-container--login .login-passwordField {
+  border: 1px solid #111827;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.form-container--login .login-passwordField:focus {
+  border-color: #111827;
+  box-shadow: none;
+  outline: none;
+}
+
+.form-container--login .input-right {
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.form-container--login .input-rightButton {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.form-container--login .input-rightIcon {
+  width: 18px;
+  height: 18px;
+  color: #666;
+}
+
+/* Adjust input field with right icon */
+.form-container--login .input-field--with-right {
+  padding-right: 38px;
+}
+
+.input-error {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #dc2626;
+}
+
+.input-field-error {
+  border-color: #dc2626;
+}
+
+.input-field-error:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.required-asterisk {
+  color: #dc2626;
+  margin-left: 4px;
+}
+
+/* Button Component */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 0;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background: #111827;
+  color: #ffffff;
+  padding: 12px 16px;
+}
+
+.btn-primary:hover {
+  background: #000000;
+}
+
+.btn-secondary {
+  background: #4b5563;
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background: #374151;
+}
+
+.btn-outline {
+  border: 1px solid #d1d5db;
+  color: #111827;
+  background: #ffffff;
+}
+
+.btn-outline:hover {
+  background: #f9fafb;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.login-brand {
+  margin: 56px 0 24px;
+  text-align: center;
+}
+
+.login-brand__text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #111827;
+}
+
+.login-brand__pipe {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.login-brand__circle {
+  font-size: 44px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #111827;
+  font-family: 'Pacifico', cursive;
+}
+
+.login-title {
+  margin: 0 0 24px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111827;
+  text-align: center;
+}
+
+.login-panel {
+  width: 100%;
+  max-width: 420px;
+}
+
+.btn-login {
+  width: auto;
+  min-width: 84px;
+  padding: 8px 16px;
+  background: #000000;
+  border: 1px solid #000000;
+  box-shadow: none;
+  justify-content: flex-start;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+/* Checkbox Component */
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.checkbox-input {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #d1d5db;
+}
+
+.checkbox-text {
+  margin-left: 8px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.forgot-password {
+  font-size: 14px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.forgot-password:hover {
+  color: #1d4ed8;
+}
+
+/* Auth Pages */
+.auth-container {
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* Remember me and Forgot password container */
+.flex.items-center.justify-between {
+  width: 100%;
+}
+
+/* Remember me text */
+.text-sm.text-gray-700 {
+  font-size: 14px;
+  color: #4b5563;
+}
+
+/* Forgot password link */
+.text-sm .form-link {
+  font-size: 14px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.text-sm .form-link:hover {
+  color: #1d4ed8;
+}
+
+/* Register link */
+.form-footer .form-link {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.form-footer .form-link:hover {
+  color: #1d4ed8;
+}
+
+/* Home Page */
+.home-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 16px;
+}
+
+.home-title {
+  font-size: 48px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.02em;
+}
+
+.home-subtitle {
+  margin-top: 12px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.home-actions {
+  margin-top: 20px;
+  max-width: 448px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.home-button {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 32px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #ffffff;
+  background: #4f46e5;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-button:hover {
+  background: #4338ca;
+}
